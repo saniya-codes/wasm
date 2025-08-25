@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASM Factorial</title>
+</head>
+
+<body>
+    <h1>Factorial Calculator with WebAssembly</h1>
+    <p>Enter a number to calculate its factorial:</p>
+    <input type="number" id="numberInput" value="5" />
+    <button id="calculateBtn">Calculate Factorial</button>
+    <p>Result: <span id="result"></span></p>
+
+    <script>
+        // Fetch and instantiate the WASM module
+        fetch('factorial.wasm')
+            .then(response => response.arrayBuffer())
+            .then(bytes => WebAssembly.instantiate(bytes, {}))
+            .then(results => {
+                // Initialize the WebAssembly function once it loads
+                const factorialWasm = results.instance.exports.calculate_factorial;
+
+                // Event listener to calculate both JS and WASM factorial
+                document.getElementById('calculateBtn').addEventListener('click', function () {
+                    const num = parseInt(document.getElementById('numberInput').value);
+
+                    // JavaScript factorial calculation for comparison
+                    console.time("JavaScript Factorial");
+                    const jsResult = factorialJS(num);
+                    console.timeEnd("JavaScript Factorial");
+
+                    // WebAssembly factorial calculation
+                    console.time("WASM Factorial");
+                    const wasmResult = factorialWasm(num);
+                    console.timeEnd("WASM Factorial");
+
+                    // Display the WASM result in the HTML
+                    document.getElementById('result').innerText = wasmResult;
+                });
+            })
+            .catch(error => console.error("Failed to load WebAssembly module:", error));
+
+        // JavaScript factorial function (defined outside so it's accessible)
+        function factorialJS(n) {
+            if (n <= 1) return 1;
+            return n * factorialJS(n - 1);
+        }
+    </script>
+</body>
+
+</html>

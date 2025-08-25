@@ -1,0 +1,29 @@
+Part 1: Write the C Program
+You’ll start by creating a C program to compute the factorial of a number.
+This C program calculates the factorial of a number. It has a recursive function, factorial, and an exposed function, calculate_factorial, which can be accessed from JavaScript.
+
+
+Part 2: Compile C to WebAssembly (WASM)
+To compile your C code to WebAssembly, you'll use Emscripten.
+
+Install Emscripten (if you haven’t already).
+
+Compile the C code to WebAssembly:
+
+Run the following command in the terminal:
+emcc factorial.c -s EXPORTED_FUNCTIONS='["_calculate_factorial"]' -o factorial.js
+This command generates factorial.js and factorial.wasm files, where factorial.wasm contains the compiled WebAssembly binary.
+
+Part 3: Create a Web Page
+Create an HTML file that interacts with the WASM module and JavaScript to perform the factorial calculation.
+
+4. Bonus Task: JavaScript Factorial Function (For Comparison)
+You can add a JavaScript factorial function to compare performance against the WebAssembly version.
+
+Expected Outcome
+When you open index.html in a browser and enter a number, clicking the "Calculate Factorial" button will compute the factorial using the C code compiled to WebAssembly and display it dynamically.
+
+Console Comparison:
+When you run the page in the browser, open the developer console (right-click -> Inspect -> Console).
+Enter a number and click "Calculate Factorial."
+The console will show the time taken by JavaScript and WebAssembly to calculate the factorial.
